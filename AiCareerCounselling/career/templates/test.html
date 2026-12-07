@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career Interest Test</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% include "designs/head.html" %}
+  <style>
+  body {
+    background: linear-gradient(to right, #eef2f3, #c9d6ff);
+    font-family: 'Segoe UI', sans-serif;
+    animation: fadeInBody 1s ease-in-out;
+  }
+
+  @keyframes fadeInBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .career-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    padding: 25px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .career-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .career-card h5 {
+    font-weight: bold;
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge-scope {
+    background-color: #0d6efd;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    border-radius: 5px;
+  }
+
+  .badge-salary {
+    background-color: #198754;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    border-radius: 5px;
+  }
+
+  #courseInfo {
+  background: url('https://www.transparenttextures.com/patterns/connected.png');
+  background-color: #f8fbff;
+  border-radius: 20px;
+  padding: 20px 30px;
+}
+  }
+
+  #showCoursesBtn {
+    animation: bounce 1.5s infinite;
+    font-weight: bold;
+    border-radius: 8px;
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* Footer space */
+  footer {
+    margin-top: 60px;
+  }
+</style>
+</head>
+
+<body>
+  {% include "designs/studentmid.html" %}
+
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h3 class="fw-bold">Career Interest Assessment</h3>
+      </div>
+      <div class="col-12 text-start">
+        <p><strong>Instructions:</strong> Choose the option that best reflects your interest for each statement.</p>
+      </div>
+      <div class="col-12 text-center">
+        <h5>{{ msg }}</h5>
+      </div>
+    </div>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-8 col-md-10 col-sm-12 mx-auto mt-2">
+
+
+          <!-- Question Set: Realistic (R) -->
+          <div class="col-lg-8 col-md-10 col-sm-12 mx-auto mt-2">
+          <h5 class="text-primary">Realistic (Doers)</h5>
+          <div class="mb-3">
+            <label>1. I like to work on machines or vehicles.</label>
+            <select name="q1" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>2. I enjoy building or repairing things.</label>
+            <select name="q2" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <!-- Investigative (I) -->
+          <h5 class="text-success">Investigative (Thinkers)</h5>
+          <div class="mb-3">
+            <label>3. I enjoy solving math or science problems.</label>
+            <select name="q3" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>4. I like working in a lab or doing research.</label>
+            <select name="q4" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <!-- Artistic (A) -->
+          <h5 class="text-danger">Artistic (Creators)</h5>
+          <div class="mb-3">
+            <label>5. I enjoy drawing, writing, or designing.</label>
+            <select name="q5" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>6. I prefer unstructured and creative activities.</label>
+            <select name="q6" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <!-- Social (S) -->
+          <h5 class="text-warning">Social (Helpers)</h5>
+          <div class="mb-3">
+            <label>7. I like helping people solve personal problems.</label>
+            <select name="q7" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>8. I enjoy teaching or counseling others.</label>
+            <select name="q8" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <!-- Enterprising (E) -->
+          <h5 class="text-info">Enterprising (Persuaders)</h5>
+          <div class="mb-3">
+            <label>9. I like leading groups and making decisions.</label>
+            <select name="q9" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>10. I am interested in starting a business or managing projects.</label>
+            <select name="q10" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <!-- Conventional (C) -->
+          <h5 class="text-secondary">Conventional (Organizers)</h5>
+          <div class="mb-3">
+            <label>11. I like working with numbers and data.</label>
+            <select name="q11" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>12. I enjoy organizing files, records, or schedules.</label>
+            <select name="q12" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="1">Dislike</option>
+              <option value="2">Neutral</option>
+              <option value="3">Like</option>
+            </select>
+          </div>
+
+          <!-- Submit -->
+         <!-- Submit and Reset Buttons -->
+<div class="text-center mb-4">
+  <input type="submit" value="Submit Test" class="btn btn-success me-2">
+  <input type="reset" value="Reset" class="btn btn-warning">
+</div>
+
+<!-- Career Suggestion Result -->
+<div class="text-center mb-4">
+  {% if career_interest %}
+    <h5 class="text-success">Suggested Career Interest: <b>{{ career_interest }}</b></h5>
+    
+    <div class="d-flex justify-content-center gap-3 mt-3">
+      <button type="button" id="showCoursesBtn" onclick="showCourses()" class="btn btn-primary">
+        Search Courses
+      </button>
+      <a href="{% url 'download_report' %}?career_interest={{ career_interest }}" class="btn btn-outline-primary">
+        Download PDF Report
+      </a>
+    </div>
+
+  {% else %}
+    <h6 class="text-danger">Submit the test to get your career interest.</h6>
+    <button type="button" id="showCoursesBtn" class="btn btn-primary" disabled>
+      Search Courses
+    </button>
+  {% endif %}
+</div>
+
+
+        </div>
+      </div>
+    </div>
+  </form>
+  <!-- Hidden Course Info Section -->
+<div class="container mt-4 mb-5" id="courseInfo" style="display: none;">
+  <h4 class="text-center text-primary mb-4">Recommended Career Paths & Guidance</h4>
+  <div class="row g-4">
+    {% if career_interest == "Artistic" %}
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-danger">🎨 Graphic Designer</h5>
+          <p>Design visual content for branding, websites, social media, and ads. Use tools like Photoshop, Illustrator, and Figma.</p>
+          <span class="badge badge-scope text-white">Scope: UI/UX, Media, Branding</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹3–7 LPA</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-danger">🖌 Fine Artist</h5>
+          <p>Create visual art including painting, sculpture, and installations. Work independently or with galleries, schools, and studios.</p>
+          <span class="badge badge-scope text-white">Scope: Freelance, Teaching, Galleries</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹2–6 LPA</span>
+        </div>
+      </div>
+    {% elif career_interest == "Realistic" %}
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-primary">🔧 Mechanical Engineer</h5>
+          <p>Design and develop mechanical systems and machines. In demand in robotics, automotive, and energy industries.</p>
+          <span class="badge badge-scope text-white">Scope: Robotics, Manufacturing</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹4–10 LPA</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-primary">🚗 Automobile Technician</h5>
+          <p>Diagnose and repair vehicle systems in workshops or service centers. Suited for hands-on technical roles.</p>
+          <span class="badge badge-scope text-white">Scope: R&D, Service, Maintenance</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹2–5 LPA</span>
+        </div>
+      </div>
+    {% elif career_interest == "Investigative" %}
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-info">🧪 Research Scientist</h5>
+          <p>Conduct scientific experiments and analysis. Roles in DRDO, ISRO, academic labs, and pharma companies.</p>
+          <span class="badge badge-scope text-white">Scope: Research, Labs, DRDO</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹4–12 LPA</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-info">📊 Data Scientist</h5>
+          <p>Work with large datasets to extract insights using AI/ML. High demand in finance, healthcare, and tech sectors.</p>
+          <span class="badge badge-scope text-white">Scope: Analytics, AI/ML, Finance</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹6–20 LPA</span>
+        </div>
+      </div>
+    {% elif career_interest == "Social" %}
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-success">🧠 Psychologist</h5>
+          <p>Help people manage mental health and emotional issues. Careers in hospitals, schools, private practice.</p>
+          <span class="badge badge-scope text-white">Scope: Counseling, Clinical, HR</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹3–8 LPA</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-success">📚 Educator</h5>
+          <p>Teach and guide students in schools or coaching centers. B.Ed or equivalent required for teaching roles.</p>
+          <span class="badge badge-scope text-white">Scope: Schools, Colleges, EdTech</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹2.5–6 LPA</span>
+        </div>
+      </div>
+    {% elif career_interest == "Enterprising" %}
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-primary">💼 Business Manager</h5>
+          <p>Lead teams, manage operations, and make strategic decisions. Ideal for MBA/BBA graduates.</p>
+          <span class="badge badge-scope text-white">Scope: Strategy, Marketing, Sales</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹4–20 LPA</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-primary">🚀 Entrepreneur</h5>
+          <p>Build and run your own startup. High risk but high reward. Opportunities through incubators and funding.</p>
+          <span class="badge badge-scope text-white">Scope: Startups, Innovation</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: Variable</span>
+        </div>
+      </div>
+    {% elif career_interest == "Conventional" %}
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-secondary">📈 Financial Analyst</h5>
+          <p>Analyze financial data and trends for companies and banks. Common roles after B.Com, M.Com, or MBA Finance.</p>
+          <span class="badge badge-scope text-white">Scope: Banking, Investments, Analysis</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹3–10 LPA</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="career-card">
+          <h5 class="text-secondary">💻 MIS Executive</h5>
+          <p>Manage data systems, prepare reports, and handle operations. Requires accuracy and basic IT skills.</p>
+          <span class="badge badge-scope text-white">Scope: Admin, Reporting, Coordination</span><br>
+          <span class="badge badge-salary text-white mt-2">Salary: ₹2–5 LPA</span>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+
+<script>
+  function showCourses() {
+    const courseInfo = document.getElementById('courseInfo');
+    courseInfo.style.display = 'block';
+    courseInfo.classList.add('fade-in');
+    setTimeout(() => {
+      courseInfo.scrollIntoView({ behavior: 'smooth' });
+    }, 100); 
+  }
+</script>
+
+
+  {% include "designs/last.html" %}
+  <!-- Add AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    offset: 100,
+  });
+</script>
+
+</body>
+</html>

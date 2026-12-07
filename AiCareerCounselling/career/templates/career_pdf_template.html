@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { color: #2E86C1; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #aaa; padding: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h2>Career Interest Test Report</h2>
+    <p><strong>Career Interest:</strong> {{ career_interest }}</p>
+
+    <h3>Recommended Courses</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Scope</th>
+                <th>Average Salary</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for course in course_list %}
+            <tr>
+                <td>{{ course.name }}</td>
+                <td>{{ course.scope }}</td>
+                <td>{{ course.salary }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p style="margin-top: 30px;">Thanks for using <strong>Elevate: AI Career Counselling</strong>.</p>
+</body>
+</html>
